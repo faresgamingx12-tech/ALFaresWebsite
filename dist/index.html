@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALFares Website | منصة الأعمال الذكية</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <!-- الشريط العلوي والتنقل -->
+  <header class="glass-header">
+    <div class="logo">ALFares Website<span>.</span></div>
+
+    <nav class="main-nav">
+      <a href="#" onclick="switchTab('home')" class="nav-link active" id="nav-home">الرئيسية</a>
+      <a href="#" onclick="switchTab('services')" class="nav-link" id="nav-services">الخدمات</a>
+      <a href="#" onclick="switchTab('freelance')" class="nav-link" id="nav-freelance">الأعمال الحرة</a>
+      <a href="#" onclick="switchTab('support')" class="nav-link" id="nav-support">الدعم والمساعدات</a>
+      
+      <!-- لوحات الصلاحيات المحمية -->
+      <a href="#" onclick="switchTab('staff')" class="nav-link role-restricted staff-only" id="nav-staff"><i class="fa-solid fa-users-gear"></i> لوحة الموظفين</a>
+      <a href="#" onclick="switchTab('admin')" class="nav-link role-restricted admin-only" id="nav-admin"><i class="fa-solid fa-user-shield"></i> لوحة الأدمن</a>
+    </nav>
+    
+    <div class="header-actions">
+      <!-- زر تسجيل الدخول -->
+      <button class="btn btn-outline" onclick="openModal('loginModal')" id="userStatusBtn"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>
+
+      <!-- اختيار لغة العالم -->
+      <div class="lang-wrapper">
+        <i class="fa-solid fa-globe globe-icon"></i>
+        <select class="lang-select" id="languageSwitcher" onchange="changeLanguage(this.value)">
+          <option value="ar">العربية (Arabic)</option>
+          <option value="en">English (ALFares Website)</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+          <option value="ru">Русский</option>
+          <option value="tr">Türkçe</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- محتوى التبويبات والصفحات -->
+  <main class="content-wrapper">
+
+    <!-- 1. الرئيسية -->
+    <section id="tab-home" class="tab-page active">
+      <div class="hero">
+        <span class="badge">✨ ALFares Website Smart Platform</span>
+        <h1>منصتك الشاملة للأعمال والخدمات الاحترافية مع ALFares Website</h1>
+        <p>نقدم لك أفضل خدمات التصميم، المونتاج، التعليق الصوتي وحلول الأعمال الحرة تحت سقف واحد.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openModal('loginModal')">ابدأ الآن</button>
+          <button class="btn btn-secondary" onclick="switchTab('services')">استكشف الخدمات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. صفحة الخدمات (تصميم، مونتاج، فويس أوفر) -->
+    <section id="tab-services" class="tab-page">
+      <div class="page-header">
+        <h2>خدماتنا الاحترافية</h2>
+        <p>اختر الخدمة المناسبة لشركتك أو مشروعك ورفع ملفات العمل فوراً</p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="glass-card service-card">
+          <div class="card-icon"><i class="fa-solid fa-palette"></i></div>
+          <h3>الجرافيك ديزاين</h3>
+          <p>تصميم شعارات، هوية بصرية كاملة، بنرات وإعلانات لوسائل التواصل.</p>
+          <button class="btn btn-primary btn-sm" onclick="switchTab('freelance')">طلب الخدمة</button>
+        </div>
+
+        <div class="glass-card service-card">
+          <div class="card-icon"><i class="fa-solid fa-film"></i></div>
+          <h3>المونتاج وصناعة الفيديو</h3>
+          <p>تعديل وفيديوهات احترافية، موشن جرافيك، وإخراج الإعلانات بدقة عالية.</p>
+          <button class="btn btn-primary btn-sm" onclick="switchTab('freelance')">طلب الخدمة</button>
+        </div>
+
+        <div class="glass-card service-card">
+          <div class="card-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+          <h3>التعليق الصوتي (Voice Over)</h3>
+          <p>أصوات احترافية بمختلف اللغات واللجهات للإعلانات والوثائقيات.</p>
+          <button class="btn btn-primary btn-sm" onclick="switchTab('freelance')">طلب الخدمة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. قسم الأعمال الحرة ورفع الشغل -->
+    <section id="tab-freelance" class="tab-page">
+      <div class="page-header">
+        <h2>قسم الأعمال الحرة وتسليم المشاريع</h2>
+        <p>يمكن للعملاء والمستقلين رفع الملفات وتتبع المشاريع بسهولة</p>
+      </div>
+
+      <div class="upload-section glass-card">
+        <h3><i class="fa-solid fa-cloud-arrow-up"></i> رفع ملف أو شغل جديد</h3>
+        <form onsubmit="handleFileUpload(event)">
+          <div class="input-group">
+            <label>عنوان المشروع / الخدمة</label>
+            <input type="text" required placeholder="مثال: تصميم هوية بصري للمتجر">
+          </div>
+          <div class="input-group">
+            <label>اختر الملف للرفع</label>
+            <input type="file" required class="file-input">
+          </div>
+          <div class="input-group">
+            <label>ملاحظات إضافية للموظف المختص</label>
+            <textarea rows="3" placeholder="اكتب التفاصيل هنا..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">ارفع المشروع الآن</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. الدعم الفني، المساعدات، والمميزات -->
+    <section id="tab-support" class="tab-page">
+      <div class="page-header">
+        <h2>مركز الدعم والمساعدات</h2>
+        <p>كل ما تحتاج معرفته عن مميزات خدمات ALFares Website وطرق التواصل</p>
+      </div>
+
+      <div class="support-grid">
+        <!-- مميزات الموقع -->
+        <div class="glass-card support-card">
+          <h3><i class="fa-solid fa-star"></i> مميزات منصة ALFares Website</h3>
+          <ul class="features-list">
+            <li><i class="fa-solid fa-check"></i> سرعة عالية في تنفيذ وتسلُم مشاريع التصميم والمونتاج.</li>
+            <li><i class="fa-solid fa-check"></i> دمج آمن وتسجيل دخول بنقرة واحدة بحساباتك.</li>
+            <li><i class="fa-solid fa-check"></i> حماية البيانات وتشفير الملفات المرفوعة بالكامل.</li>
+            <li><i class="fa-solid fa-check"></i> دعم لأكثر من 10 لغات عالمية لسهولة التعامل.</li>
+          </ul>
+        </div>
+
+        <!-- المساعدات والإرشادات -->
+        <div class="glass-card support-card">
+          <h3><i class="fa-solid fa-circle-question"></i> قسم المساعدات الأسئلة الشائعة</h3>
+          <details class="faq-item">
+            <summary>كيف يمكنني التواصل مع موظف الدعم؟</summary>
+            <p>يمكنك الضغط على أيقونة المحادثة المباشرة المفتوحة بالأسفل للدردشة الفورية مع موظف المختص أو الاتصال بنا.</p>
+          </details>
+          <details class="faq-item">
+            <summary>كيف يتم تغيير كلمة السر عند النسيان؟</summary>
+            <p>من نافذة تسجيل الدخول، اضغط على "نسيت كلمة السر" وستتلقى رمز الإعادة عبر الجيميل أو الهاتف.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. لوحة الموظفين (خاصة بالموظفين والأدمن فقط) -->
+    <section id="tab-staff" class="tab-page">
+      <div class="page-header">
+        <h2><i class="fa-solid fa-user-gear"></i> لوحة الموظفين (Staff Panel)</h2>
+        <p>متاحة فقط للموظفين المعتمدين لمتابعة طلبات العملاء والمحادثات</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="glass-card dash-card">
+          <h3><i class="fa-solid fa-folder-open"></i> الملفات المرفوعة حديثاً</h3>
+          <p>استلام مخرجات الأعمال الحرة وتدقيق طلبات التصميم والمونتاج.</p>
+        </div>
+        <div class="glass-card dash-card">
+          <h3><i class="fa-solid fa-headset"></i> شات الدعم المباشر</h3>
+          <p>الرد الفوري على استفسارات العملاء والرسائل القادمة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. لوحة الأدمن (خاصة بالأدمن فقط) -->
+    <section id="tab-admin" class="tab-page">
+      <div class="page-header">
+        <h2><i class="fa-solid fa-shield-halved"></i> لوحة التحكم الإدارية (Admin Only)</h2>
+        <p>متاحة حصرياً للأدمن لإدارة النظام، الموظفين، والمستخدمين</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="glass-card dash-card admin-border">
+          <h3><i class="fa-solid fa-users"></i> إدارة حسابات الموظفين</h3>
+          <p>إضافة موظفين، تعديل الصلاحيات، وتخصيص مهام الدعم.</p>
+        </div>
+        <div class="glass-card dash-card admin-border">
+          <h3><i class="fa-solid fa-chart-line"></i> تقارير النظام والإحصائيات</h3>
+          <p>متابعة عمليات تسجيل الدخول والملفات المحملة والمبيعات.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة Modal تسجيل الدخول العصري -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="glass-card modal-card">
+      <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
+      
+      <h2>تسجيل الدخول في ALFares Website</h2>
+      <p class="modal-sub">اختر المنصة أو ادخل بياناتك مباشرة</p>
+
+      <!-- منصات الربط الاجتماعي (تسجيل الدخول في الأعلى) -->
+      <div class="social-login-grid">
+        <button class="social-btn google" onclick="loginSocial('Google')"><i class="fa-brands fa-google"></i> Google</button>
+        <button class="social-btn facebook" onclick="loginSocial('Facebook')"><i class="fa-brands fa-facebook-f"></i> Facebook</button>
+        <button class="social-btn discord" onclick="loginSocial('Discord')"><i class="fa-brands fa-discord"></i> Discord</button>
+        <button class="social-btn x-twitter" onclick="loginSocial('X (Twitter)')"><i class="fa-brands fa-x-twitter"></i> X</button>
+      </div>
+
+      <div class="divider"><span>أو عبر البيانات</span></div>
+
+      <!-- نموذج الدخول التقليدي -->
+      <form onsubmit="handleLoginSubmit(event)">
+        <div class="input-group">
+          <label><i class="fa-solid fa-envelope"></i> الجيميل (Gmail)</label>
+          <input type="email" id="loginEmail" required placeholder="example@gmail.com">
+        </div>
+
+        <div class="input-group">
+          <label><i class="fa-solid fa-phone"></i> رقم الهاتف (مفتاح الدولة)</label>
+          <div class="phone-input-wrapper">
+            <select class="country-code" id="countryCode">
+              <option value="+20">🇪🇬 مصر (+20)</option>
+              <option value="+966">🇸🇦 السعودية (+966)</option>
+              <option value="+971">🇦🇪 الإمارات (+971)</option>
+              <option value="+965">🇰🇼 الكويت (+965)</option>
+              <option value="+974">🇶🇦 قطر (+974)</option>
+              <option value="+1">🇺🇸 أمريكا (+1)</option>
+              <option value="+44">🇬🇧 المملكة المتحدة (+44)</option>
+              <option value="+49">🇩🇪 ألمانيا (+49)</option>
+              <option value="+33">🇫🇷 فرنسا (+33)</option>
+              <option value="+90">🇹🇷 تركيا (+90)</option>
+            </select>
+            <input type="tel" id="loginPhone" required placeholder="100000881">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label><i class="fa-solid fa-lock"></i> كلمة السر</label>
+          <input type="password" id="loginPass" required placeholder="••••••••">
+        </div>
+
+        <div class="forgot-pass-wrapper">
+          <a href="#" onclick="openModal('forgotModal'); closeModal('loginModal');">نسيت كلمة السر؟</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">دخول للمنصة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة نسيان كلمة السر -->
+  <div class="modal-overlay" id="forgotModal">
+    <div class="glass-card modal-card">
+      <button class="close-modal" onclick="closeModal('forgotModal')">&times;</button>
+      <h2>استعادة كلمة السر</h2>
+      <p class="modal-sub">أدخل الجيميل أو رقم الهاتف لإرسال رمز التغيير</p>
+      <form onsubmit="handleResetPass(event)">
+        <div class="input-group">
+          <label>الجيميل أو رقم الهاتف المسجل</label>
+          <input type="text" required placeholder="ادخل البيانات هنا...">
+        </div>
+        <button type="submit" class="btn btn-primary w-100">إرسال رابط استعادة كلمة السر</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- خيارات الدردشة والتحدث مع موظف الدعم المباشر -->
+  <div class="live-chat-widget">
+    <button class="chat-trigger-btn" onclick="toggleChatBox()">
+      <i class="fa-solid fa-comments"></i> التحدث مع موظف الدعم
+    </button>
+    <div class="chat-box glass-card" id="chatBox">
+      <div class="chat-header">
+        <h4><i class="fa-solid fa-headset"></i> خدمة العملاء الفورية</h4>
+        <span class="close-chat" onclick="toggleChatBox()">&times;</span>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg system">مرحباً بك في ALFares Website! كيف يمكننا مساعدتك اليوم؟</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="اكتب رسالتك للموظف المختص...">
+        <button onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- أسفل الموقع (الدعم ورقم الهاتف) -->
+  <footer class="glass-footer">
+    <div class="support-box">
+      <i class="fa-solid fa-headset support-icon"></i>
+      <div>
+        <h4>الدعم الفني المباشر | Support</h4>
+        <p>لأي مساعدات استثنائية، تواصل هاتفياً مع قسم الدعم:</p>
+        <a href="tel:0100000881" class="phone-link"><i class="fa-solid fa-phone"></i> 0100000881</a>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 ALFares Website. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
